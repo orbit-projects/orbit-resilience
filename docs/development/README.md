@@ -40,3 +40,32 @@ infer failover guarantees from a single Redis instance.
 
 Follow the contribution guide, governance, code of conduct, and security policy. Keep tests free of
 real credentials and report exact local validation separately from hosted CI evidence.
+
+## Release readiness
+
+Before publication, align the alpha version and unpublished/release state across `pyproject.toml`,
+`CHANGELOG.md`, and release notes. Inspect the wheel and source distribution for the policy APIs,
+license, typing marker, and dependency metadata. Verify clean installation on CPython 3.11–3.14,
+and confirm Orbit Core is required only for the documented structured error contracts.
+
+Review policy composition and failure handling against the README. Verify validation happens before
+state consumption, every deadline/backoff/token calculation stays finite and bounded, and
+`CancelledError` propagates without retry. Confirm retries acquire a token per attempt and are
+limited to operations with documented idempotency; retries can repeat remote effects. Preserve the
+distinction among local backpressure, circuit-open/bulkhead rejection, and transient upstream
+failures so policies do not amplify overload. Check breaker epochs so stale in-flight completions
+cannot overwrite newer state.
+
+Document locality for each policy. Deadlines, retries, bulkheads, and token buckets are
+process-local; local token buckets are best-effort backpressure, not security quotas. Circuit state
+is shared by default through `CircuitStateStore`; `local_only=True` deliberately removes that
+coordination. For Redis-backed state, verify stable circuit name and policy across workers, probe
+lease bounds relative to the operation deadline, fail-closed store errors, and the explicit loss of
+recent state under replication/failover. Do not claim consensus or abuse protection from a single
+Redis deployment.
+
+Separate deterministic fake/store tests and hosted CI from disposable Redis integration evidence.
+Record Redis version/topology, eviction and failover setup, multi-worker state behavior, lease timing,
+and store failure cases for shared-state claims. Fake state stores do not establish Redis
+availability or failover semantics. State unverified provider behavior and deployment assumptions
+in release notes.
