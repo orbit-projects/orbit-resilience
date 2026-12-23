@@ -30,13 +30,18 @@ jobs:
         with:
           path: orbit-resilience
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/orbit-core
+          path: orbit-core
+          persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install package and local Orbit dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e '.[dev]' build
+          python -m pip install -e ../orbit-core -e '.[dev]' build
       - name: Run tests
         run: python -m pytest -q
       - name: Check lint and formatting
