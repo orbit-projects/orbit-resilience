@@ -7,8 +7,10 @@ policies remain optional and are not enabled by installing Core.
 `resilient_call` validates all supplied policies and the operation before rate-limit capacity is
 acquired, so a malformed local configuration cannot consume provider quota.
 
+From the Orbit workspace root, install Core and Resilience with:
+
 ```bash
-pip install orbit-resilience
+python -m pip install -e ./orbit-core -e ./orbit-resilience
 ```
 
 The package is provider-neutral. Classify vendor-specific exceptions through `FailureClassifier`,
