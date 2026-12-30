@@ -7,11 +7,8 @@ policies remain optional and are not enabled by installing Core.
 `resilient_call` validates all supplied policies and the operation before rate-limit capacity is
 acquired, so a malformed local configuration cannot consume provider quota.
 
-From the Orbit workspace root, install Core and Resilience with:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-resilience
-```
+Install the package and its Orbit Core dependency from the Python package source configured for
+your application.
 
 The package is provider-neutral. Classify vendor-specific exceptions through `FailureClassifier`,
 retry only operations with documented idempotency semantics, and keep attempts within the caller's
@@ -56,10 +53,7 @@ Runtime rejections and shared-state failures derive from `ResilienceError`, whic
 problem code, runtime category, and bounded context. Circuit-open, bulkhead, and rate-limit errors
 also preserve their familiar `RuntimeError` or `TimeoutError` classification.
 
-## Status
-
-This package is alpha; its API is not stable and it is not yet a published release. It supports
-Python 3.11 through 3.14.
+The API is alpha and may change. Python 3.11 through 3.14 are supported.
 
 ## Documentation
 

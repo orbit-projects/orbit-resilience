@@ -87,14 +87,7 @@ can therefore reset effective per-key limits. This is best-effort local backpres
 prevention or billing quota. Use a separately managed shared limiter when quota correctness across
 processes or adversarial keys matters.
 
-## Source layout and status
+## Runtime and API stability
 
-- `src/orbit_resilience/resilience.py`: deadline, jittered retry, classifier, circuit breaker
-  contract, and bulkhead.
-- `src/orbit_resilience/rate_limit.py`: local token bucket and rate-limit protocol.
-- `src/orbit_resilience/_limits.py`: common finite-number and capacity checks.
-- `src/orbit_resilience/errors.py`: structured resilience error base.
-
-The package declares Python `>=3.11,<3.15` and depends on `orbit-core` for its shared error model.
-It is alpha; the API
-may change before a stable release.
+The package supports Python 3.11 through 3.14 and depends on Orbit Core for its structured error
+model. Its API is alpha and may change.
